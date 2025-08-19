@@ -1,0 +1,1136 @@
+# **COMPUTER NETWORKS AND SECURITY**
+
+Nội dung khóa học
+
+3 phần chính:
+
++) Network Basics
+
++) Lower Level Networking
+
++) Network Programming
+
+
+
+
+@ Network Basics @
+
+LAN(Local Area Networks): là mạng vật lý kết nối các thiết bị trong các môi trường như nhà, trường học, công ty.
+
+IP(Internet Protocol): cung cấp khung kết nối nhiều LAN thành Internet.
+
+TCP(Transmission Control protocol)(Giao thức điều khiển truyền vận): quản lý việc vận chuyển dữ liệu và kết nối, giúp truyền tải dữ liệu người dùng.
+
+
+
++) 4 lớp mạng theo thứ tự từ trên xuống dưới:
+
+Application layer: lớp ứng dụng
+
+Transport layer: lớp TCP
+
+Internetwork layer: lớp IP
+
+Link layer: lớp LANs
+
+Physical layer: lớp vật lý
+
+
+
+Mô hình bốn lớp:
+
+Các lớp giao tiếp với nhau: mỗi lớp chỉ tương tác trực tiếp với hai lớp liền kề (trên và dưới).
+
+Ứng dụng chuyển dữ liệu cho thư viện TCP, TCP gọi thư viện IP, và IP gọi lớp LAN để thực hiện việc gửi dữ liệu.
+
+Chức năng của lớp LAN:
+
+
+
+Chịu trách nhiệm giao hàng thực tế của các gói tin, sử dụng địa chỉ do lớp LAN cung cấp.
+
+Được chia thành hai phần:
+
+Lớp vật lý: Liên quan đến các cơ chế tín hiệu (điện, quang, hoặc radio).
+
+Lớp LAN logic: Mô tả các hoạt động số trên các gói tin.
+
+
+
+Mô hình năm lớp Internet:
+
+Phân chia giữa lớp vật lý và lớp logic, ít hơn là một hệ thống phân cấp chính thức mà là một phương pháp phân loại.
+
+Sẽ có thêm hai lớp khác để hoàn thiện mô hình bảy lớp trong phần sau.
+
+
+
++) Tốc độ dữ liệu, thông lượng và băng thông:
+Data rate: Tốc độ truyền bit tại một lớp mạng (ví dụ: Wi-Fi, Ethernet).
+
+Throughput: Tốc độ thực tế của dữ liệu đến đích, có tính overhead, nghẽn mạng, lỗi...
+
+Bandwidth: Có thể dùng thay cho “data rate”.
+
+Nguồn gốc từ kỹ thuật truyền sóng vô tuyến (băng thông rộng hơn → tốc độ cao hơn).
+
+
+
+Goodput: Là lượng dữ liệu hữu ích đến ứng dụng (loại bỏ dữ liệu bị truyền lại).
+
+Chỉ đếm 1 lần những gói bị retransmit.
+
+
+
+Đơn vị đo:  kbps, Mbps: bit/giây (chữ b thường).
+
+kB, MB: byte (chữ B hoa).
+
+1 kb = 10³ bits; 1 MB = 2²⁰ bytes.
+
+
+
++) Packets (Gói tin)
+
+Packet là đơn vị truyền dữ liệu qua mạng, gồm:
+
+Header: chứa địa chỉ và thông tin điều khiển.
+
+Data: nội dung thực tế.
+
+
+
+Tên gọi theo lớp:
+
+Frame: ở lớp LAN.
+
+Segment: ở lớp TCP.
+
+
+
+Kích thước tối đa phụ thuộc công nghệ mạng:
+
+Ethernet: tối đa 1500 bytes.
+
+ATM: chỉ 48 bytes dữ liệu.
+
+
+
+Header mỗi lớp thêm kích thước:
+
+Ethernet: ~14 bytes.
+
+IP: ~20 bytes.
+
+TCP: ~20 bytes.
+
+
+
+Ví dụ: TCP gửi 512 bytes → tổng kích thước bao gồm 54 bytes header ≈ 10% overhead.
+
+
+
+Lịch sử:
+
+Ý tưởng packet được giới thiệu bởi Paul Baran (1962) và Donald Davies (1964).
+
+Octet: thuật ngữ cho 8-bit byte (tránh nhầm với kiến trúc phần cứng không chuẩn).
+
+
+
++) Datagram Forwarding (Chuyển tiếp gói tin kiểu datagram)
+
+Mỗi gói tin được xử lý độc lập, không lưu trạng thái kết nối → stateless.
+
+Header chứa địa chỉ đích.
+
+
+
+Mỗi switch/router tra bảng định tuyến (forwarding table) để biết nên gửi gói tin đến đâu tiếp theo:
+
+Bảng dạng: destination → next\_hop.
+
+IP routing dùng prefix thay vì địa chỉ đầy đủ để tiết kiệm không gian bảng.
+
+Mỗi bước (hop) trong đường đi chỉ biết đích kế tiếp, không biết toàn tuyến.
+
+
+
+Cấu trúc bảng forwarding (ví dụ):
+
+destination | next\_hop
+
+---
+
+    A          |    A
+
+    C          |    C
+
+  B,D,E     |   S2
+
+Router IP thường có default route (dự phòng) cho các đích không xác định cụ thể.
+
+Định tuyến Ethernet: địa chỉ vật lý cụ thể (MAC).
+
+Định tuyến IP: địa chỉ mạng (prefix/subnet).
+
+
+
++) Topology và Redundancy
+
+Tree topology (không vòng lặp): dễ xử lý, nhưng dễ bị chia cắt khi một liên kết đứt.
+
+Redundant topology (nhiều đường): cần chọn giữa nhiều tuyến đường.
+
+Dùng thuật toán để chọn đường tối ưu (VD: nhanh hơn, ít tắc nghẽn hơn).
+
+Traffic engineering: Quản lý tuyến đường dựa trên loại dữ liệu (VD: ưu tiên voice).
+
+QoS (Quality of Service): Có thể cấu hình để phân biệt và ưu tiên loại traffic khác nhau.
+
+
+
++) Routing Loops (Vòng lặp định tuyến)
+
+Loop: Gói tin đi vòng tròn mãi không đến đích.
+
+Nguyên nhân: bảng định tuyến bị sai lệch hoặc cập nhật không đồng bộ.
+
+
+
+Giải pháp:
+
+Ethernet: không cho phép vòng lặp vật lý.
+
+IP: dùng trường TTL (Time To Live), giảm 1 mỗi hop; nếu TTL = 0 → loại bỏ gói.
+
+Linear loop: Hai node gửi qua lại lẫn nhau liên tục.
+
+
+
++) Congestion (Tắc nghẽn)
+
+Tắc nghẽn xảy ra khi:
+
+Gói đến nhanh hơn khả năng chuyển tiếp.
+
+Nhiều gói cùng đổ về một cổng ra.
+
+Khi hàng đợi đầy → gói bị rớt.
+
+Knee: điểm bắt đầu tắc nghẽn.
+
+Cliff: điểm vượt quá khả năng, throughput giảm mạnh.
+
+Hầu hết mất gói trên Internet là do tắc nghẽn, không phải do lỗi.
+
+Tắc nghẽn không đồng nghĩa với thiếu băng thông – có thể là do tải cao tạm thời.
+
+Đối với real-time (VD: VoIP), tắc nghẽn cần được kiểm soát cực kỳ nghiêm ngặt.
+
+
+
++) Packets Again
+
+Ưu điểm cốt lõi của packet: hỗ trợ multiplexing – chia sẻ cùng đường truyền giữa nhiều bên.
+
+
+
+Kích thước packet nhỏ giúp:
+
+Hạn chế chiếm dụng đường truyền quá lâu.
+
+Dễ phục hồi nếu lỗi.
+
+Store-and-forward: switch cần đọc toàn bộ gói trước khi chuyển tiếp → tạo forwarding delay.
+
+
+
+Tổng độ trễ của gói:
+
+Bandwidth delay: thời gian truyền gói (gói lớn → chậm hơn).
+
+Propagation delay: do tốc độ ánh sáng, VD 25ms cho 5000km.
+
+Store-and-forward delay: tổng độ trễ do đọc gói ở mỗi hop.
+
+Queuing delay: đợi xử lý tại các switch/router.
+
+
+
+\# Some Network Divices:
+
+!!! Hosts: Hosts are any device which sends or receive traffic. For example, computer, laptop, phones, printers, servers, Cloud Server,...
+
+Also, any Internet of things (IoT) devices like TV, Speakers, Smart Watches, Thermometers, Lights, Refrigerator,...
+
+Anything that sends or receive traffic over a network.
+
++) Clients and Servers: Client initiate requests, Servers respond. Relative to specific communication. Servers are simply computers with software installed which responds to specific requests.
+
+
+
+!!! IP Address: is the identity of each host: IP Address are 32 bits. Bit = 1 or 0. Represented as four Octets. Each Octet can be 0-255. Hierarchically assigned (known as Subnetting)
+
+
+
+!!! Network: is what transports traffic between hosts. Anytime two hosts are connected, you have a network. Before networks: Transferring data between hosts required portable media like disk, thumb drives, etc,...
+
+it is logical grouping of hosts which require similar connectivity. Hosts on a Network share the same IP address space. Network can contain other networks. Sometimes called Sub-Networks or Subnets. Networks connect to other networks(Internet known as Interconnected Networks).
+
+ 
+
+!!! Repeater: regenerated signals. Allow communications across greater distances. Connecting hosts directly to each other doesn't scale.
+
+
+
+!!! Hubs: are simply multi-port Repeaters
+
+
+
+!!! Bridges: sit between Hub-connected hosts. Bridges only have two ports. Bridges learn which hosts are on each side.
+
+
+
+!!! Switches: are a combination of Hubs and Bridges. Multiple Ports. Learns which hosts are on each port.
+
+Switches facilitate communication within a network.
+
+
+
+!!! Router: facilitate communication between networks. Provides a traffic control point(security, filtering, redirecting)
+
+Traditionally, Switches could not perform such filtering. Routers learn which networks they are attached to.
+
+Known as Routes - Stored in a Routing Table.
+
+Routing Table - all networks a Router knows about
+
+Have IP addresses in the networks they are attached to
+
+Routers Create the Hierarchy in networks and the entire internet
+
+
+
+!!! Gateway: each host's way out of their local network
+
+
+
++) OSI Model
+
+ - Purpose of Networking: allow two hosts to share data with one another.
+
+Human Body is made up various systems:
+
+   - Skeletal, Respiratory, Nervous, Cardiovascular, Muscular, etc...
+
+   - If all these systems are functioning, the human lived
+
+OSI model divides rules of networking into 7 layers:
+
+   - Each layer serves a specific function
+
+   - If all layers are functioning, hosts can share data
+
+Goal of this lesson is not to memorize OSI model
+
+
+
+7\.  Application
+
+6.  Presentation
+
+5.  Session
+
+4.  Transport
+
+3.  Network
+
+2.  Data Link
+
+1.  Physical
+
+* NOTE *:  Layer 2: Hop-to-Hop
+                    Layer 3: End-to-End
+                    Layer 4: Service-to-Service
+
+
+Layer 1 - Physical - Transporting Bits
+
+  - Computer data exists in the form of Bits (1 and 0)
+
+  - Something has to transport those bits between hosts
+
+  - L1 Technologies: Cables
+
+
+
+Layer 2 - Data Link - Hop to Hop
+
+  - Interact with the Wire (i.e., Physical layer)
+
+    - NIC - Network Interface Cards / Wi-Fi Access Cards
+
+  - Addressing Scheme - MAC addresses
+
+    - 48 bits, represented as 12 hex digits
+
+    - 94-65-9C-3B-8A-E5 / 94:65:9C:3B:8A:E5 / 9465.9C3B.8AE5
+
+    - Every NIC has a unique MAC address
+
+    - L2 Technologies: NICs, Switches
+
+    - Often communication between hosts require multiple hops
+
+ 
+
+Layer 3 - Network - End to End
+
+   - Addressing Scheme - IP addresses
+
+      - 32 bits, represented as 4 octets, each 0 - 255
+
+   - L3 Technologies: Routers, Hosts, (anything with an IP)
+
+
+
+ \* Layer 3 - IP Addresses - End to End delivery
+
+ \* Layer 2 - MAC Addresses - Hop to Hop delivery
+
+
+
+ \* ARP - Address Resolution Protocol
+
+   - Links a L3 address to a L2 address.
+
+
+
+Layer 4 - Transport - Service to Service (TCP/UDP Ports)
+
+  \* Distinguish data streams
+
+  \* Addressing Scheme - Ports - 0-65535, TCP or UDP
+
+     # 0-65535 - TCP - favors reliability
+
+     # 0-65535 - UDP - favors efficiency
+
+  \* Servers listen for requests to pre-defined Ports
+
+  \* Clients select random Port for each connection
+
+
+
+Layer 5,6,7 - Session, Presentation, Application
+
+   \* Distinction between these layers is somewhat vague
+
+   \* Other Networking Models combine these into one layer
+
+   \* L1-L4 are most important to understand how data flows
+
+
+
+ \* Network Devices operate at specific layers
+
+ \* Network Protocols operate at specific layers
+
+
+
+ \* **Neither of these are strict rules** - exceptions exist
+
+ \* **OSI Model(Open Systems Interconnection Reference Model) is simply a model** - not rigid rules everything adheres to
+
+     - Conceptualization of what is required for data to flow through the Internet.
+
+
+
+LESSON 3: EVERYTHING HOSTS DO TO SPEAK ON THE INTERNET
+
+ \* Host A and B are directly connected
+
+    - Both hosts have a NIC, and therefore a MAC address
+
+    - Both hosts are configured with an IP address and a Subnet Mask
+
+        - Subnet Mask identifies the size of the IP network
+
+        - Subnetting is not covered in this lesson - www.SubnetIPv4.com
+
+
+
+ \* Host A has some Data to send to Host B
+
+    - Networking doesn't care what this data is - it's just 1 and 0
+
+ \* Host A knows the IP address of Host B
+
+    - Maybe user typed:  ping 10.1.1.22
+
+    - Maybe IP address was acquired from DNS
+
+         - DNS converts Domain Name into an IP address. (Chức năng của DNS là phân giải tên miền và quản lý tên miền).
+
+         - example: www.PracticalNetworking.net ---> 192.249.124.38
+
+    - Host A knows 10.1.1.33 is in its own IP Network
+
+         - Subnetting is not covered in this lesson. -- www.SubnetIPv4.com
+
+ \* Host A can create the L3 header to attch to the Data
+
+         - Layer 3 - End to End
+
+ \* Host A does not know Host B's MAC address
+
+         - Host A must use Address Resolution Protocol (ARP)
+
+ \* Host A uses ARP to resolve target's MAC address
+
+         - ARP request asks for the MAC address associated with target IP
+
+            - ARP request includes sender's MAC address
+
+            - ARP request is a Broadcast - sent to everyone on the network
+
+            - ARP mapping are stored in an ARP Cache
+
+               - Destination MAC address: ffff.ffff.ffff
+
+               - Reserved MAC address to send a packet to everyone on the local network
+
+
+
+LESSON 4: EVERYTHING HOSTS DO TO SPEAK ON THE INTERNET (Part 2)
+
+ \* Host A, Host C and the Router have MAC and IP addresses
+
+   \* /24 is a Subnet Mask - 255.255.255.0
+
+   \* Subnetting is not covered in this module - www.SubnetIPv4.com
+
+ \* Host A has some data to send to Host C
+
+   \* Host A knows Host C's  IP address
+
+      \* Provided by the User or the Application
+
+   \* Host A knows Host C's IP address is on a foreign network
+
+ \* Host A creates a L3 header
+
+   \* Layer 3 - End to End
+
+ \* Host A needs to create a L2 header
+
+   \* Layer 2 - hop to hop
+
+   \* Next Hop is the Router
+
+  \* Host A uses ARP (Address Resolution Protocol) to resolve the MAC address of the Router's IP
+
+   \* Router IP address is configured as the **Default Gateway**
+
+   \* Host A populates ARP Cache with Router's mapping
+
+  \* Host A creates L2 header
+
+    \* Layer 2 - Hop to Hop
+
+  \* Data is sent to the Router
+
+    \* L2 header is discarded
+
+    \* Router takes over from this point
+
+    \* Host A's job is done
+
+ \* ARP mapping can be used for ANY host in foreign networks
+
+    \* Host A's first step when sending data is always the same:
+\* Determine if target IP is on local or foreign network
+
+           \* Foreign - ARP for Default Gateway IP
+
+           \* Local - ARP for Target IP
+
+
+
+LESSON 5: EVERYTHING SWITCHES DO
+
+ - Switching is the process of moving data within networks
+
+    - Switches are devices whose primary purpose is Switching
+
+    - Devices communicating through a switch belong to the same IP network
+
+
+
+ - Switches are L2 devices - they only use L2 header to make decisions
+
+ - Switches use and maintain MAC Address Table (Switch Port --> MAC address)
+
+
+
+   - Mapping of Switch Ports to MAC addresses
+
+ - Switches perform three actions:
+
+    1. Learn    # Update MAC Address Table with mapping of Switch Port to Source MAC
+
+    2. Flood    # Duplicate and send frame out all switch ports (except receiving port)
+
+    3. Forward # Use MAC Address Table to deliver Frame to appropriate switch port
+
+
+
+ - Process would be Identical if Host D was a Router connected to the Internet
+
+ - Traffic going **THROUGH** the Switch   vs   Traffic going **TO** the Switch
+
+   - Switch has a MAC address and is configured with an IP address
+
+   - Switch essentially acts as a host in the network (follows all the host communication rules)
+
+
+
+LESSON 6: EVERYTHING SWITCHES DO (Part 2)
+
+ +) Unicast Frame - destination MAC is another host
+
+ + ) Broadcast Frame - destination MAC address of FFFF.FFFF.FFFF
+
+     - Broadcast Frames are always Flooded
+
+(Broadcast = Type of Frame)
+(Flood  = Switch Action)
+
+ +) Switches will only send Broadcasts if traffic is going TO or FROM the Switch
+
+
+
+ +) VLANs - Virtual Local Area Networks
+
+    - Divides Switch Ports into isolated groups
+
+    - Divides Switches into multiple "mini-switches"
+
+    - Switches do all three actions within each VLAN
+
+
+
+ +) Multiple Switches:
+
+    - Switches maintain independent MAC address Tables
+
+    - Switches perform switch actions independently
+
+
+
+LESSON 7: EVERYTHING ROUTERS DO
+
+ - Routers are connected to a network (just like hosts)
+
+ - Routers have an IP address and a MAC address
+
+RFC 2460:
+
+   Internet Protocol, Version 6 (IPv6) Specification
+
+Terminology
+
+  node - a device that implements IPv6
+
+  router - a node that forwards IPv6 packets not explicitly addressed to itself.
+
+  host - any node that is not a router
+
+ 
+
+  - Routers forward packets not destined to themselves (unlike hosts)
+
+  - Routers maintain a map of all the Networks they know about
+
+      - Routing Table
+
+
+
+  - Routing Table can be populated via three methods:
+
+      Directly Connected - Routers for the Networks which are attached
+
+      Static Routes - Routes manually provided by an administrator
+
+When Routers receive packets with an unknown Destination IP, packet is dropped
+
+       Dynamic Routes - Routes learned automatically from other Routers
+
+
+
+LESSON 8: EVERYTHING ROUTERS DO (Part 2)
+
+ - Events between R2 and R1 would repeat for any amount of Routers in the Path
+
+ - Each Router:
+
+    - Looks up Destination IP in Routing Table to determine Next-Hop IP
+
+    - Adds a L2 header with Destination MAC next Router's MAC
+
+        - Performs ARP as necessary
+
+
+
+LESSON 9: ROUTER HIERARCHIES AND ROUTE SUMMARIZATION
+
+\- Routers typically connected in a hierarchy
+
+   - Easier to scale - more consistent connectivity
+
+   - Hierarchy allows for Route Summarization
+
+      - Reduce number of Routes in Routing Table
+
+      - Default Route - ultimate route summary
+
+          0.0.0.0  /0 - every IPv4 address
+
+          "for everything else, go here"
+
+
+
+LESSON 10: NETWORK PROTOCOLS (ARP, FTP, SMTP, HTTP, SSL, TLS, HTTPS, DNS, DHCP)
+
+* Set of rules and messages that form an Internet standard
+
+  **ARP** - Address Resolution Protocol
+
+         - Resolves IP to MAC mappings
+
+         - ARP Requests / ARP Responses
+
+      **FTP** - File Transfer Protocol    #Đối với Layer 5: n/a ; Đối với Layer 6: Extended ASCII ; Đối với Layer 7: GET, PUT, PASV,...)
+
+  &nbsp;   \*\*SMTP\*\* - Simple Mail Transfer Protocol
+  
+
+      **HTTP** - Hyper Text Transfer Protocol
+
+      **SSL** - Secure Sockets Layer
+
+      **TLS** - Transport Layer Security
+
+      **HTTPS - HTTP** secured with SSL/TLS
+
+  
+
+  **DNS** - Domain Name System
+
+     - Converts Domain Names into IP Addresses
+
+     - site.com --> 160.8.23.154
+
+     - email.com --> 74.208.5.20
+
+     - (many other functions)
+
+  **DHCP** - Dynamic Host Configuration Protocol (DHCP Server provides IP/SM/DG/DNS for Clients)
+
+  
+
+  +) Every host needs four items for Internet Connectivity
+
+      IP Address - Host's identity on the Internet (Cách kiểm tra port trên command prompt là nhập lệnh   netstat -a -b -n   ==> nhấn enter)
+      (Cách truy cập vào port. Ví dụ: google.com: số port   thay port vào là  google.com:80)     #bảng port tham khảo trong mục hình ảnh tôi đã chụp lại.
+
+      Subnet mask - Size of Host's network
+
+      Default Gateway - Router's IP Address
+
+      DNS Server IP(s) - Translate domain names to IPs
+
+  
+
+  For example: Thông số mạng wifi kết nối như sau:
+  IP:  9.1.1.11
+  SM:  255.255.255.0
+  DG:  9.1.1.1
+  DNS: 8.8.8.8
+
+  LESSON 11: HOW DATA MOVES THROUGH THE INTERNET
+
+  +) MAC Address Table - Mapping of Switchport to MAC address
+
+  +) ARP Table/ Cache - Mapping of IP Address to MAC address
+
+  +) Routing Table - Mapping of IP Network to Interface or Next Router
+
+LESSON 12: HTTP vs HTML:  Unveiling Network Protocols using Telnet
+- HTML (Hyper Text Markup Language)
+- HTTP (Hyper Text Transfer Protocol)
+
+LESSON 13: OSI MODEL LAYER, 5,6, AND 7 - SESSION, PRESENTATION, & APPLICATION LAYERS
+- Created before the age of "Personal Computers"
+- Computers were large "Mainframes"
+   - User access via "Dumb Terminals"
+Layer 5 distinguishes between user sessions
+  - Identifies a user independent from L2, L3, or L4 addresses (HTTP Cookies)
+HTTP Cookies: Arbitrary text strings that store user-specific information.
+Layer 6 determines how to interpret the ls and Os (Extended ASCII)
+Layer 7 determines what the interpreted characters do (GET, POST, HEAD,...)
+ i.e., application commands
+
+- Models - simply a way of understanding computer networking
+-  Layers of Abstraction - each layer is responsible for "something"
+
+  
+______________________________________________________________________________________________________________________Hết_______________________________________________________________________
+
+  TỔNG HỢP FULL MÔN HỌC
+🧠 I. Computer Networks – Kiến thức cốt lõi
+1. Mô hình OSI (7 layers)
+1. Physical – Dữ liệu là bit: điện áp, cáp, sóng.
+
+2. Data Link – Framing, MAC address, kiểm lỗi (CRC).
+
+3. Network – Định tuyến, IP address (IPv4/IPv6).
+
+4. Transport – TCP/UDP, port number, reliability.
+
+5. Session – Thiết lập/duy trì phiên (hiếm dùng rõ ràng).
+
+6. Presentation – Mã hóa/giải mã, nén dữ liệu.
+
+7. Application – Giao diện người dùng: HTTP, DNS, FTP.
+
+| Tầng | Tên          | Ví dụ chính    | Vai trò chính                    |
+| ---- | ------------ | -------------- | -------------------------------- |
+| 7    | Application  | HTTP, FTP, DNS | Giao tiếp người dùng             |
+| 6    | Presentation | TLS, SSL       | Mã hóa/giải mã, nén              |
+| 5    | Session      | NetBIOS, RPC   | Quản lý phiên                    |
+| 4    | Transport    | TCP, UDP       | Đảm bảo truyền dữ liệu           |
+| 3    | Network      | IP, ICMP       | Định tuyến, địa chỉ IP           |
+| 2    | Data Link    | Ethernet, MAC  | Giao tiếp nội mạng               |
+| 1    | Physical     | Cáp, Wi-Fi     | Truyền bit qua môi trường vật lý |
+
+SSL (Secure Sockets Layer) và TLS (Transport Layer Security): Giao thức mã hóa dữ liệu khi truyền trên mạng (dùng trong HTTPS, Email, VPN,...)
+
+2. Internet Protocol Stack (TCP/IP)
+4 lớp: Link → Internet → Transport → Application
+
+Mapping:
+
+OSI 1-2 → Link
+
+OSI 3 → Internet
+
+OSI 4 → Transport
+
+OSI 5-7 → Application
+
+3. Routing vs Forwarding
+Forwarding: chuyển gói tin từ input --> output interface(next hop).
+Mục tiêu: Gửi gói đi đúng next hop.
+Thực hiện: Tra bảng định tuyến, chọn cổng (port/interface) để gửi.
+Tính chất: Là hành động nhanh, cục bộ tại router.
+Tần xuất: Diễn ra với mọi gói tin đến router.
+
+Routing: tính toán đường đi từ nguồn đến đích trên toàn mạng.
+Mục tiêu: Xây dựng bảng định tuyến (routing table).
+Thực hiện: Chạy thuật toán (static/manual hoặc dynamic/protocol).
+Tính chất: Là quá trình học hỏi và tính toán.
+Tần xuất: Diễn ra khi bảng thay đổi hoặc định kỳ.
+
+Static vs Dynamic Routing.
++) Static Routing: người quản trị tự cấu hình tuyến đường
+   - Cấu hình: thủ công
+   - Phản ứng với thay đổi mạng: không (cần sửa tay)
+   - Hiệu suất: Nhanh, nhẹ, không tốn tài nguyên
+   - Bảo mật & kiểm soát: kiểm soát cao, ít lỗi do không đổi
+   - Dùng khi: mạng nhỏ, ít thay đổi
++) Dynamic Routing: Router tự trao đổi thông tin và tính toán đường đi
+   - Cấu hình: tự động (dùng giao thức định tuyến)
+   - Phản ứng với thay đổi mạng: có thể tự cập nhật
+   - Hiệu suất: Phức tạp hơn, tiêu tốn RAM/CPU
+   - Bảo mật & kiểm soát: Dễ lỗi hơn nếu giao thức bị tấn công 
+   - Dùng khi: mạng lớn, cần linh hoạt
+
+=> Tóm lại:  Forwarding: Gửi gói tin qua next hop (hành động)
+                    Routing: Tính toán đường đi (suy nghĩ)
+                    Static: Định tuyến thủ công
+                    Dynamic: Định tuyến tự động
+    
+ 
+4. Định tuyến (Routing Protocols)
++) Distance Vector Routing (RIP) (Routing Information Protocol): Gửi toàn bộ bảng định tuyến cho hàng xóm định kỳ.
+   - Cách hoạt động: mỗi router gửi toàn bộ bảng định tuyến cho router lân cận cứ sau 30s
+   - Metric: số hop (tối đa 15 hop)
+   - Cập nhật: định kỳ hoặc khi có thay đổi
+   - Ưu điểm: đơn giản, dễ triển khai
+   - Nhược điểm: Chậm, dễ bị routing loop, không phù hợp mạng lớn
+
+
+Link State Routing (OSPF)(Open Shortest Path First): Gửi thông tin trạng thái kết nối(link state) --> tính toán đường đi toàn mạng.
+    - Cách hoạt động: gửi LSA (Link State Advertisement) tới tất cả router trong vùng
+    - Tính toán: mỗi router xây dựng bản đồ mạng --> dùng Dijkstra để tính đường ngắn nhất
+    - Tính năng: có vùng(area), hỗ trợ bảo mật
+    - Ưu điểm: cập nhật nhanh, mạnh và mở rộng tốt
+    - Nhược điểm: cấu hình phức tạp hơn RIP
+
+
+BGP - Border Gateway Protocol: Giao thức định tuyến liên miền(inter-domain) - giữa các ISP(Internet Service Provider).
+     - Vai trò: định tuyến giữa các AS(Autonomous Systems) - xương sống Internet
+     - Dựa trên: Path vector: duy trì đường đi (AS-path), không phải chỉ số đo như RIP/OSPF
+     - Ứng dụng: được dùng trên Internet bởi các ISP, nhà cung cấp dịch vụ đám mây
+     - Cập nhật: khi có thay đổi - không định kỳ
+     - Linh hoạt: hỗ trợ chính sách định tuyến, load balancing, kiểm soát đường đi
+     - Ưu điểm: có khả năng mở rộng lớn, cho phép kiểm soát chính sách định tuyến linh hoạt giữa các hệ tự trị (AS) trên Internet
+     - Nhược điểm: phức tạp, khó cấu hình, dễ bị tấn công nếu không bảo mật tốt
+
++) Load Balancing - Cân bằng tải
+- Là kỹ thuật phân phối lưu lượng mạng hoặc xử lý đều giữa nhiều máy chủ/tuyến/đường mạng để tránh quá tải.
+- Mục tiêu: Giảm tải máy chủ
+                  Tăng hiệu xuất
+                  Tăng độ sẵn sàng (high availability) 
+
+
+5. Giao thức tầng Transport
+TCP (Transmission Control Protocol): reliable, 3-way handshake, congestion control, sequencing, flow control.
+- Reliable: đảm bảo dữ liệu đến nơi đầy đủ, đúng thứ tự
+- 3-Way Handshake: thiết lập kết nối: SYN --> SYN-ACK -->ACK
+- Sequencing: đánh số gói tin để tái sắp xếp đúng thứ tự
+- Acknowledgement: gửi ACK xác nhận dữ liệu nhận được
+- Flow Control: dựa vào window size để tránh gửi quá nhanh
+- Congestion Control: điều chỉnh tốc độ gửi nếu mạng bị tắc nghẽn
+==> TCP chậm hơn nhưng an toàn, đáng tin cậy.
+
+UDP (User Datagram Protocol): connectionless, faster, no reliability.
+- No connection: không cần thiết lập kết nối
+- Faster: không ACK, không kiểm tra lỗi toàn bộ
+- No reliability: không đảm bảo dữ liệu đến, không sắp xếp
+- Ứng dụng phù hợp: VoIP, video streaming, DNS, game online
+==> UDP nhanh gọn, chấp nhận mất mát nhỏ, không đáng tin cậy
+
+6. Congestion Control (TCP): Slow Start, Congestion Avoidance, Fast Retransmit, Fast Recovery.
+- Slow Start: bắt đầu gửi chậm với window nhỏ, tăng theo cấp số nhân
+- Congestion Avoidance: Khi đến ngưỡng(ssthresh), tăng window từ từ tuyến tính
+- Fast Retransmit: Nếu nhận 3 ACK trùng nhau --> Gửi lại gói mất mà không đợi timeout
+- Fast Recovery: Sau Fast Retransmit, không về lại slow start, mà giảm window rồi tăng dần
+=> Window size tăng/giảm tùy thuộc vào tình trạng mạng: 
+     # Nếu không mất gói: window tăng
+     # Nếu mất gói: window giảm mạnh
+ 
+
+7. Application Layer Protocols
+HTTP/HTTPS – Truy cập web (HTTPs có mã hóa bằng TLS)
+DNS (Domain Name System) –  Hệ thống phân giải tên miền. (chức năng là phân giải tên miền thành dãy địa chỉ IP)
+SMTP/POP3/IMAP – Gửi và nhận Email (SMTP gửi, POP3/IMAP nhận).
+FTP (File Transfer Protocol) – Truyền file(nghĩa là truyền file/tệp giữa client và server hoặc ngược lại) (Có thể tải lên, tải xuống, liệt kê thư mục, xóa file) (Không bảo mật, nên thường thay thế bằng SFTP hoặc FTPS).
+DHCP(Dynamic Host Configuration Protocol) – Giao thức tự động cấp phát địa chỉ IP cho thiết bị trong mạng
+
+8. Addressing
+IPv4: 32-bit có dạng (x.x.x.x) dùng subnet mask, hỗ trợ NAT do hạn chế số địa chỉ.
+IPv6: 128-bit, số lượng địa chỉ khổng lồ, không cần NAT, hỗ trợ tốt hơn cho IoT.
+MAC address: 48-bit, duy nhất cho từng thiết bị (dựa trên phần cứng), dùng ở tầng Data Link.
+
+
+9. Switch vs Router
++) Switch
+- Tầng OSI: 2
+- Dựa trên: MAC address
+- Chức năng: kết nối và chuyển tiếp giữa các thiết bị trong cùng mạng LAN
++) Router
+- Tầng OSI: 3
+- Dựa trên: IP address
+- Chức năng: Định tuyến giữa các mạng khác nhau (LAN <-> Internet)
+
+10. Wireless & Mobile Networking
+802.11 (Wi-Fi): Chuyển mạng không dây, sử dụng CSMA/CA(Carrier Sense Multiple Access With Collision Avoidance) để tránh va chạm.
+- Handoff: Khi thiết bị di chuyển giữa các điểm truy cập (API), kết nối được chuyển tự động.
+- Roaming: Chuyển vùng - duy trì kết nối khi di chuyển qua các mạng con khác nhau.
+- Signal Interference: Gây nhiễu sóng từ thiết bị khác (lò vi sóng, Bluetooth...), ảnh hưởng đến chất lượng Wi-Fi. 
+
+11. API (Application Programming Interface) (Giao diện lập trình ứng dụng)
+- API là tập hợp các quy tắc/giao thức cho phép ứng dụng giao tiếp với nhau.
+Ví dụ: Backend gửi/nhận dữ liệu với frontend qua REST API hoặc Website dùng API Google Maps để hiển thị bản đồ.
+- API thường dùng trong: Web & mobile apps, Microservices, IoT, Hệ thống phân tán.
+
+12. Domain(Tên miền)
+- Có 2 loại trong tên miền: TLD và SLD
+TLD(Top-Level Domain): Phần cuối của tên miền ví dụ: .com , .vn , .edu ,...
+SLD(Second-Level Domain): Phần trước của TLD ví dụ: drew. , tintin. , www. ,...
+Chức năng: Giúp người dùng dễ dàng nhớ và truy cập các trang web thay vì phải nhớ rõ địa chỉ IP số.
+
+13. Socket Commands in Python
+- socket.socket()
+- s.bind(host, port)
+- s.send()
+- s.listen()
+- s.recv()
+- s.close()
+
+
+🔐 II. Network Security – Kiến thức bắt buộc
+1. Mục tiêu Bảo mật (CIA)
++) Confidentiality – Bảo mật dữ liệu.
+- Mục tiêu: Dữ liệu chỉ người được phép mới xem được (mã hóa, xác thực).
+
++) Integrity – Dữ liệu không bị sửa(toàn vẹn).
+- Mục tiêu: Dữ liệu không bị thay đổi trái phép trong khi truyền hoặc lưu trữ.
+
++) Availability – Dịch vụ luôn sẵn sàng.
+- Mục tiêu: Hệ thống, dịch vụ luôn hoạt động khi cần (chống DDoS, lỗi phần cứng). 
+
+2. Tấn công mạng phổ biến
+Phishing – Lừa đảo: Lừa người dùng nhập thông tin qua email giả mạo, trang web giả.
+
+MITM (Man-in-the-Middle) – Chèn vào kết nối: Kẻ tấn công chèn vào giữa kết nối, nghe trộm hoặc chỉnh sửa dữ liệu.
+
+DoS/DDoS – Tấn công từ chối dịch vụ: Làm quá tải server bằng lượng yêu cầu lớn --> ngưng hoạt động.
+
+Spoofing – Giả mạo địa chỉ: Giả địa chỉ IP, MAC, DNS, để lừa truy cập sai hoặc vượt xác thực.
+
+Packet Sniffing – Nghe trộm dữ liệu: Dùng công cụ để nghe trộm gói tin trên mạng chưa mã hóa.
+
+SQL Injection: Nhét lệnh SQL độc vào input web --> truy cập/trộm/xóa DB.
+
+XSS(Cross-site Scripting) – Tấn công ứng dụng web: Nhúng mã độc JavaScript vào trang --> chạy trên trình duyệt nạn nhân.
+
+3. Authentication & Access Control(Xác thực và kiểm soát truy cập)
+Username + Password: Cách xác thực cơ bản nhất.
+
+2FA / MFA(Two-Factor Authentication/Multi-Factor Authentication) – tăng bảo mật: Yêu cầu thêm yếu tố xác thực như OTP, app, vân tay --> tăng bảo mật.
+
+RBAC(Role-Based Access Control) – kiểm soát truy cập: Cấp quyền dựa trên vai trò(admin, user, guest).
+
+ABAC(Attribute-Based Access Control) – phân quyền truy cập: Cấp quyền dựa trên thuộc tính(thời gian, vị trí, thiết bị...).
+
+4. Cryptography Basics
+Symmetric (AES): Mã hóa nhanh, dùng cùng một key để mã hóa/giải mã.
+
+Asymmetric (RSA): Dùng public key để mã hóa, private key để giải mã (hoặc ngược lại).
+
+Hashing (SHA-256): Băm dữ liệu thành chuỗi cố định --> kiểm tra tính toàn vẹn, không thể đảo ngược.
+
+Digital Signature: Dùng private key để ký --> người nhận dùng public key xác minh nguồn gốc + tính toàn viện.
+
+
+5. SSL/TLS(Secure Sockets Layer/Tranport Layer Security) – Bảo mật kết nối client - server     #SSL là phiên bản cũ, TLS là phiên bản mới, an toàn hơn ==>Thực tế ngày này dùng TLS.
+Mã hóa kết nối giữa client <-> server --> bảo mật HTTPS, email, VPN,...
+
+Công nghệ sử dụng: RSA (trao đổi key) + AES (mã hóa nội dung) + HMAC (kiểm tra tính toàn vẹn).
+
+Cần chứng chỉ số(Certificate) được cấp bởi CA(Certificate Authority) để xác minh danh tính server.
+
+
+6. Firewall & IDS/IPS
+Firewall: lọc gói tin ra/vào theo rule dựa trên IP, Port, Protocol --> chặn truy cập trái phép.
+
+IDS(Intrusion Detection System): Phát hiện hành vi xâm nhập --> gửi cảnh báo.
+
+IPS(Intrusion Prevention System): Phát hiện hành vi xâm nhập --> chặn ngay lập tức (có thể chặn gói, reset kết nối,...).
+
+7. VPN(Virtual Private Network)
+Mã hóa kết nối: Dữ liệu được mã hóa giữa client <-> VPN server
+
+Dùng tunneling + mã hóa: Dùng "đường hầm" ảo để truyền dữ liệu an toàn qua Internet.
+
+Ứng dụng: Truy cập từ xa, vượt tường lửa, bảo vệ khi dùng Wi-Fi công cộng.
+
+8. Security Protocols
+IPSec – Bảo mật ở tầng IP layer(Layer 3) --> dùng cho VPN site-to-site.
+
+SSH(Secure Shell) – Kết nối từ xa an toàn tới server (thay thế Telnet).
+
+HTTPS – HTTP chạy trên TLS --> mã hóa web traffic.
+
+9. Public Key Infrastructure (PKI)
+Hệ thống quản lý chứng chỉ số (CA, CRL, OCSP).
+CA(Certificate Authority): Cấp và ký chứng chỉ số (certificate).
+
+CRL(Certificate Revocation List): Danh sách chứng chỉ bị thu hồi.
+
+OCSP(Online Certificate Status Protocol): Giao thức kiểm tra trực tiếp xem chứng chỉ còn hợp lệ không.
+
+==> PKI – Hệ thống đảm bảo xác thực và tin cậy khi dùng mã hóa khóa công khai.
+
+10. Security Best Practices(Thực hành bảo mật tốt) 
+Update thường xuyên: Vá lỗ hổng, tránh bị khai thác 0-day.
+
+Dùng HTTPS: Mã hóa dữ liệu web.
+
+Không dùng password yếu: Dễ bị brute-force, dictionary attack.
+
+Audit & logging: Ghi lại hành vi hệ thống --> dễ điều tra.
+
+Principle of least privilege: Cấp quyền tối thiểu cần thiết, giảm rủi ro bị khai thác.
+
+
++) 0-day (Zero-Day Vulnerability)
+- Lỗ hổng chưa được phát hiện hoặc chưa có bản vá.
+- Hacker khai thác ngay trong ngày phát hiện (ngày"0"), khi nhà sản xuất chưa kịp sửa lỗi.
+- Cực kỳ nguy hiểm vì không có cách phòng ngừa trước.
+- Ví dụ: Một lỗ hổng mới trong Chrome chưa ai biết --> hacker có thể chiếm quyền điều khiển máy người dùng truy cập web.
+- Cách phòng ngừa: luôn cập nhật phần mềm thường xuyên.
+
++) Brute-force Attack
+- Tấn công bằng cách thử tất cả các khả năng.
+- Máy tính sẽ thử từng mật khẩu một cách liên tục và tự động (vd: 0000, 0001,0002, ...., 9999).
+- Hiệu quả nếu mật khẩu ngắn hoặc yếu (vd:123456).
+- Cách phòng ngừa:
+      Dùng mật khẩu mạnh, dài
+      Giới hạn số lần đăng nhập sai (lock account).
+      Dùng 2FA.
+
++) Dictionary Attack
+- Tấn công bằng cách thử các mật khẩu phổ biến có trong từ điển.
+- Hacker dùng danh sách có sẵn như: 123456
+                                                             password  
+                                                               qwerty 
+                                                               letmein
+                                                                admin
+                                                                  ........
+- Nhanh hơn brute-force, nhưng chỉ hiệu quả với mật khẩu phổ biến.
+- Cách phòng ngừa: 
+       Không dùng mật khẩu dễ đoán.
+       Thêm ký tự đặc biệt, độ dài, chữ hoa/thường.
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
